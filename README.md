@@ -5,9 +5,10 @@ A converter is a small format adapter: it turns one supported prediction program
 output into the TSV that Neoantimon2 can import. You need one when you have an
 external tool's native output rather than an already standardized table.
 
-Neoantimon2 reconstructs candidates and interprets evidence. This independent
-Registry supplies adapters; **it does not run prediction engines or bundle their
-software, models or weights**.
+[Neoantimon2 Core](https://github.com/hase62/Neoantimon2) generates queries,
+imports predictions and supports candidate review. This Registry supplies the
+format adapters. Run the prediction engine separately and obtain its software,
+models and weights from the provider.
 
 ![Four steps: export queries from Neoantimon2, run a BA/EL/IM engine separately, convert its output format, and import into the retained project. Origins stay traceable and native results stay unchanged.](docs/assets/converter-workflow.svg)
 
@@ -16,10 +17,8 @@ software, models or weights**.
 
 ## Start with your files
 
-The external-import APIs are available in the immutable Neoantimon2 **v0.3.0**
-baseline and in current **main**. [Choose the Core version and installation](https://github.com/hase62/Neoantimon2#choose-a-version)
-for your workflow; record the exact commit as well as the package version.
-The released baseline has 16 APIs, `reproducibility-v1` has 20 and main has 22.
+Use the installation instructions in the Core README. Record the exact Core
+commit and package version used for each analysis.
 
 You need an installed Core, a **completed project** `p`, its
 Export Bundle and the external predictor's output. Native scores/grades need
@@ -193,11 +192,7 @@ user evaluation. Do not upload patient data. [Maintenance/security reference](MA
 contains submission, immutable-version, feedback and deployment rules; none are
 relaxed. [Figure exports and editing](WORKFLOW.md) are separate from this user path.
 
-[LICENSE](LICENSE), [NOTICE](NOTICE) and [LICENSING.md](LICENSING.md) preserve
-infrastructure/converter boundaries and third-party terms. A checksum or vote is
-not a security guarantee. Core scientific analysis remains in Neoantimon2, with a released baseline and
-separate current development branch. This Registry does not change its APIs or
-algorithms. The [fixed public saved-result snapshot](https://github.com/hase62/Neoantimon2/releases/tag/reproducibility-v1)
-reaggregates archived HCC1395 tables. The [fixed candidate workflow](https://github.com/hase62/Neoantimon2/blob/e88934784ae8247a3ac3be2ca3e43f9ad9d4a969/docs/user/candidate-review-and-reference-percentiles.md#reproduce-from-a-fixed-checkout)
-exercises prediction import, matched reference percentiles and private review
-on Core development source.
+[LICENSE](LICENSE), [NOTICE](NOTICE) and [LICENSING.md](LICENSING.md) describe
+the respective terms for the Registry, converters and third-party resources.
+For the paper's fixed inputs and results, follow **Reproduce the paper results**
+from the Core README.
